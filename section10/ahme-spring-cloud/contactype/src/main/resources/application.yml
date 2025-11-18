@@ -1,0 +1,50 @@
+spring:
+
+  config:
+    import: "optional:configserver:http://localhost:9999/"
+
+      
+  profiles:
+    active: "prod"
+  application:
+    name: contactype
+  datasource:
+     url: jdbc:mysql://localhost:3306/test?useSSL=false&serverTimezone=UTC
+     username: root
+     password: root
+    # url: 'jdbc:h2:mem:Contdb'
+#pour activer le console h2
+#  http://localhost:8080/h2-console/
+  #h2:
+  #  console:
+  #    enabled: true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+  eureka:
+    client:
+      service-url:
+        defaultZone: 'http://localhost:8761/eureka/'
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+eureka:
+  instance:
+    prefer-ip-address: true
+
+
+build:
+  version : "1.0"
+author:
+  name: "ahmed mejrissi"
+  email: "ahmedmejrissi2023@gmail.com"
+

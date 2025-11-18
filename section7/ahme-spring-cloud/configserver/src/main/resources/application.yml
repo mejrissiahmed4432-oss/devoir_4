@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: "configserver"
+  profiles:
+    #active: native
+    active: git
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/ejrissi/config-repo.git
+          default-label: main
+          clone-on-start: true
+        #native:
+          #search-locations: file:///C:/Users/Asus/Documents/sao/devoir_3/section6/ahme-spring-cloud/config-repo
+          #search-locations: "classpath:/config"
+
+server:
+  port: 9999
